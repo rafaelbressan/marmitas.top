@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de marca, vindos de apps/mobile/src/constants/index.ts. O site e o
+ * app sao a mesma marca (docs/SITE.md §6).
+ *
+ * `--brand` e so fundo: contra branco da 2,83:1, reprova WCAG AA. Para texto e
+ * para botao com texto branco entra `--brand-forte`, mais escuro (5,05:1).
+ * Mesma correcao para `--danger` (3,62:1 como texto) -> `--danger-forte`.
+ */
+:root {
+  --brand: #FF6B35;
+  --brand-forte: #C2410C;
+  --brand-suave: #FFF1EA;
+  --azul: #004E89;
+  --verde: #06D6A0;
+  --amarelo: #FFD23F;
+  --vermelho: #EF476F;
+  --vermelho-forte: #B3243F;
+
+  --papel: #FFFFFF;
+  --fundo: #F7F7F7;
+  --ink: #2E2E2E;
+  --ink-fraco: #6E6E6E;
+  --borda: #E0E0E0;
+}
+
+@theme {
+  /* Apaga a paleta default do Tailwind: sem isso "nenhuma view usa cor solta"
+     vira impossivel de garantir, porque bg-red-500 continuaria existindo. */
+  --color-*: initial;
+  --color-papel: var(--papel);
+  --color-fundo: var(--fundo);
+  --color-ink: var(--ink);
+  --color-ink-fraco: var(--ink-fraco);
+  --color-borda: var(--borda);
+  --color-brand: var(--brand);
+  --color-brand-forte: var(--brand-forte);
+  --color-brand-suave: var(--brand-suave);
+  --color-verde: var(--verde);
+  --color-amarelo: var(--amarelo);
+  --color-vermelho: var(--vermelho);
+  --color-vermelho-forte: var(--vermelho-forte);
+  --color-azul: var(--azul);
+
+  --radius-*: initial;
+  --radius: 8px;
+  --radius-lg: 16px;
+}
+
+body {
+  @apply bg-fundo text-ink;
+}

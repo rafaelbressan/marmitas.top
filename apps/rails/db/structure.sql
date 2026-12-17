@@ -401,7 +401,9 @@ CREATE TABLE public.seller_profiles (
     rating_3_count integer DEFAULT 0,
     rating_4_count integer DEFAULT 0,
     rating_5_count integer DEFAULT 0,
-    discarded_at timestamp(6) without time zone
+    discarded_at timestamp(6) without time zone,
+    slug character varying NOT NULL,
+    public_page boolean DEFAULT true NOT NULL
 );
 
 
@@ -1595,6 +1597,13 @@ CREATE INDEX index_seller_profiles_on_leaving_at ON public.seller_profiles USING
 
 
 --
+-- Name: index_seller_profiles_on_slug; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_seller_profiles_on_slug ON public.seller_profiles USING btree (slug);
+
+
+--
 -- Name: index_seller_profiles_on_user_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2121,6 +2130,8 @@ ALTER TABLE ONLY public.seller_profiles
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261216120100'),
+('20261216120000'),
 ('20260907234500'),
 ('20260907230000'),
 ('20260907220100'),

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <title><%= content_for?(:title) ? "#{yield(:title)} · marmitas.top" : "marmitas.top — marmita boa e barata perto de você" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="<%= content_for?(:description) ? yield(:description) : 'Marmita e quentinha caseira perto de você. Veja o cardápio de hoje e chame no zap.' %>">
+    <%= yield(:meta) %>
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield(:structured_data) %>
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+    <header class="bg-papel border-b border-borda">
+      <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+        <%= link_to "marmitas.top", root_path, class: "text-xl font-bold text-ink" %>
+        <%= link_to "Vende marmita?", vender_path, class: "text-brand-forte font-medium" %>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <%= yield %>
+    </main>
+
+    <footer class="bg-papel border-t border-borda mt-12">
+      <div class="max-w-3xl mx-auto px-4 py-6 flex flex-wrap gap-4 text-sm text-ink-fraco">
+        <%= link_to "Baixar o app", app_path, class: "hover:text-ink" %>
+        <%= link_to "Privacidade", privacidade_path, class: "hover:text-ink" %>
+        <%= link_to "Termos", termos_path, class: "hover:text-ink" %>
+        <%= link_to "O que aparece de você", privacidade_marmiteiro_path, class: "hover:text-ink" %>
+      </div>
+    </footer>
+  </body>
+</html>

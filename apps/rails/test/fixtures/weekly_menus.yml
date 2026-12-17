@@ -30,3 +30,10 @@ ana_semana_atual:
   available_from: <%= 1.day.ago.to_fs(:db) %>
   available_until: <%= 5.days.from_now.to_fs(:db) %>
   active: true
+
+rita_semana_atual:
+  seller_profile: rita_prato_feito
+  title: Cardapio da semana
+  available_from: <%= 1.day.ago.to_fs(:db) %>
+  available_until: <%= 5.days.from_now.to_fs(:db) %>
+  active: true

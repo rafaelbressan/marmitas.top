@@ -8,8 +8,8 @@ class SellerProfileTest < ActiveSupport::TestCase
   CATETE = { latitude: -22.929500, longitude: -43.177400 }.freeze
 
   test "as fixtures de ponto de venda chegam ao banco com a coluna geography preenchida" do
-    assert_equal 7, SellingLocation.count
-    assert_equal 7, SellingLocation.where.not(lonlat: nil).count
+    assert_equal 8, SellingLocation.count
+    assert_equal 8, SellingLocation.where.not(lonlat: nil).count
   end
 
   test "nearby encontra o marmiteiro que esta anunciando por perto" do
@@ -43,5 +43,33 @@ class SellerProfileTest < ActiveSupport::TestCase
     assert ana.currently_active
     assert_not_includes SellerProfile.nearby(CATETE[:latitude], CATETE[:longitude], 5), ana
     assert_includes SellerProfile.nearby(-23.560500, -46.685500, 5), ana
+  end
+
+  # BRES-114: a URL publica (`/m/:slug`) precisa de um endereco estavel.
+  test "um perfil novo ganha slug a partir do business_name" do
+    user = users(:carla) # ainda nao tem seller_profile
+    perfil = SellerProfile.create!(user: user, business_name: "Quitutes da Carla")
+
+    assert_equal "quitutes-da-carla", perfil.slug
+  end
+
+  test "dois nomes iguais geram slugs diferentes" do
+    primeiro = SellerProfile.create!(user: users(:carla), business_name: "Marmita Boa")
+    segundo = SellerProfile.create!(user: users(:diego), business_name: "Marmita Boa")
+
+    assert_equal "marmita-boa", primeiro.slug
+    assert_equal "marmita-boa-2", segundo.slug
+  end
+
+  test "slug explicito na criacao nao e sobrescrito" do
+    perfil = SellerProfile.create!(user: users(:carla), business_name: "Marmita X", slug: "ja-escolhido")
+
+    assert_equal "ja-escolhido", perfil.slug
+  end
+
+  test "to_param usa o slug, nao o id" do
+    marli = seller_profiles(:marli_marmitas)
+
+    assert_equal marli.slug, marli.to_param
   end
 end

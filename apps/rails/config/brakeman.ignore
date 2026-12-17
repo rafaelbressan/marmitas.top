@@ -1,0 +1,26 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "5ada3d5e4b19c26c12c2bd034ca4d57f22117f90f0030acd37fe0737cd428f8c",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/web/sellers_controller.rb",
+      "line": 36,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(\"https://wa.me/#{SellerProfile.kept.with_public_page.find_by!(:slug => params[:slug]).whatsapp}?text=#{ERB::Util.url_encode(\"Oi! Vi sua página no marmitas.top e queria saber o que você tem hoje.\")}\", :allow_other_host => true)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Web::SellersController",
+        "method": "zap"
+      },
+      "user_input": "SellerProfile.kept.with_public_page.find_by!(:slug => params[:slug]).whatsapp",
+      "confidence": "Weak",
+      "note": "O host (wa.me) e fixo no codigo; so o numero de whatsapp do marmiteiro e o texto entram na query string, nunca o host do redirect (docs/SITE.md §3.3, BRES-114)."
+    }
+  ],
+  "updated": "2026-12-17 02:13:17 +0000",
+  "brakeman_version": "8.1.1"
+}

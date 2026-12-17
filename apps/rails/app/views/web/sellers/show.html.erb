@@ -1,0 +1,122 @@
+<%
+  pratos_destaque = @menu&.weekly_menu_dishes&.with_kept_dish&.ordered&.first(2)&.map { |md| md.dish.name }&.join(", ")
+%>
+<% content_for :title, @seller.business_name %>
+<% content_for :description, [ pratos_destaque, "em #{@seller.city}" ].compact.join(". ") %>
+
+<% content_for :meta do %>
+  <meta property="og:type" content="business.business">
+  <meta property="og:title" content="<%= @seller.business_name %> — marmita em <%= @seller.city %>">
+  <meta property="og:description" content="<%= yield(:description) %>">
+  <meta property="og:url" content="<%= seller_url(@seller) %>">
+  <% if @seller.profile_photo.attached? %>
+    <meta property="og:image" content="<%= url_for(@seller.profile_photo) %>">
+  <% end %>
+  <meta name="twitter:card" content="summary_large_image">
+<% end %>
+
+<% content_for :structured_data do %>
+  <script type="application/ld+json">
+    <%= raw(
+      {
+        "@context": "https://schema.org",
+        "@type": "FoodEstablishment",
+        name: @seller.business_name,
+        servesCuisine: "Comida caseira brasileira",
+        areaServed: @seller.city,
+        priceRange: "$$",
+        aggregateRating: @seller.display_rating? ? {
+          "@type": "AggregateRating",
+          ratingValue: @seller.average_rating.to_s,
+          reviewCount: @seller.reviews_count
+        } : nil
+      }.compact.to_json
+    ) %>
+  </script>
+<% end %>
+
+<div class="max-w-xl mx-auto px-4 py-6 space-y-8">
+  <div class="flex items-center gap-4">
+    <% if @seller.profile_photo.attached? %>
+      <%= image_tag @seller.profile_photo, class: "w-16 h-16 rounded-lg object-cover", alt: @seller.business_name %>
+    <% else %>
+      <div class="w-16 h-16 rounded-lg bg-brand-suave flex items-center justify-center text-2xl font-bold text-brand-forte">
+        <%= @seller.business_name.first %>
+      </div>
+    <% end %>
+    <div>
+      <h1 class="text-xl font-bold text-ink"><%= @seller.business_name %></h1>
+      <p class="text-ink-fraco text-sm">
+        <% if @seller.display_rating? %>
+          ⭐ <%= @seller.average_rating %> (<%= pluralize(@seller.reviews_count, "avaliação", plural: "avaliações") %>)
+          ·
+        <% end %>
+        <%= @seller.city %>
+      </p>
+    </div>
+  </div>
+
+  <%= turbo_frame_tag "seller-agora", src: seller_agora_path(@seller), loading: "lazy" do %>
+    <p class="text-ink-fraco text-sm">Vendo se ele está vendendo agora…</p>
+  <% end %>
+
+  <div>
+    <%= link_to "Chamar no zap", seller_zap_path(@seller),
+        class: "block w-full min-h-11 text-center py-3 rounded-lg bg-brand text-ink font-bold text-lg" %>
+  </div>
+
+  <section>
+    <h2 class="font-bold text-ink mb-3">O que tem hoje</h2>
+    <% if @menu.nil? %>
+      <p class="text-ink-fraco">Ele ainda não disse o que tem hoje. Chama no zap e pergunta.</p>
+    <% else %>
+      <ul class="space-y-3">
+        <% @menu.weekly_menu_dishes.with_kept_dish.ordered.each do |menu_dish| %>
+          <li class="flex justify-between items-start border-b border-borda pb-3">
+            <div>
+              <p class="font-medium text-ink"><%= menu_dish.dish.name %></p>
+              <% if menu_dish.dish.description.present? %>
+                <p class="text-sm text-ink-fraco"><%= menu_dish.dish.description %></p>
+              <% end %>
+              <% unless menu_dish.available? %>
+                <p class="text-sm text-vermelho-forte">Acabou por hoje</p>
+              <% end %>
+            </div>
+            <p class="font-bold text-ink whitespace-nowrap"><%= preco_br(menu_dish.effective_price) %></p>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+
+  <% if @locations.any? %>
+    <section>
+      <h2 class="font-bold text-ink mb-3">Onde ele vende</h2>
+      <ul class="space-y-1 text-ink-fraco">
+        <% @locations.each do |location| %>
+          <li><%= location.name %>, <%= @seller.city %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <section>
+    <h2 class="font-bold text-ink mb-3">O que dizem quem comeu</h2>
+    <% if @reviews_preview.empty? %>
+      <p class="text-ink-fraco">Ninguém avaliou ainda. Comeu? Conta pra gente pelo app.</p>
+    <% else %>
+      <ul class="space-y-3">
+        <% @reviews_preview.each do |review| %>
+          <%= render "web/sellers/review", review: review %>
+        <% end %>
+      </ul>
+      <%= link_to "Ver as #{pluralize(@seller.reviews_count, 'avaliação', plural: 'avaliações')}", seller_avaliacoes_path(@seller), class: "text-brand-forte font-medium" %>
+    <% end %>
+  </section>
+
+  <div class="bg-brand-suave rounded-lg p-4 space-y-2">
+    <p class="font-bold text-ink">Quer saber na hora que ele chegar?</p>
+    <p class="text-ink-fraco">O app te avisa no celular quando <%= @seller.business_name %> chega no ponto.</p>
+    <%= link_to "Baixar o app — de graça", app_path, class: "inline-block min-h-11 px-4 py-2 rounded-lg bg-brand-forte text-papel font-bold" %>
+  </div>
+</div>

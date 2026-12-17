@@ -1,0 +1,5 @@
+<li class="border-b border-borda pb-3">
+  <p class="text-amarelo" aria-hidden="true"><%= "⭐" * review.rating %></p>
+  <p class="text-ink"><%= review.comment %></p>
+  <p class="text-sm text-ink-fraco"><%= nome_publico_avaliador(review.user) %> · <%= time_ago_in_words(review.created_at) %> atrás</p>
+</li>

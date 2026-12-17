@@ -31,3 +31,11 @@ feijoada_vegana:
   base_price: 27.00
   dietary_tags: [ vegan, vegetarian, dairy_free ]
   active: true
+
+prato_feito_rita:
+  seller_profile: rita_prato_feito
+  name: Prato feito caseiro
+  description: Arroz, feijao, bife acebolado e salada.
+  base_price: 18.00
+  dietary_tags: []
+  active: true

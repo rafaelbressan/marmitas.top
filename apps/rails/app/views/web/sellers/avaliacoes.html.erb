@@ -1,0 +1,23 @@
+<% content_for :title, "Avaliações de #{@seller.business_name}" %>
+
+<div class="max-w-xl mx-auto px-4 py-6 space-y-6">
+  <div>
+    <%= link_to "← Voltar para #{@seller.business_name}", seller_path(@seller), class: "text-brand-forte font-medium" %>
+  </div>
+
+  <h1 class="text-xl font-bold text-ink">
+    Avaliações de <%= @seller.business_name %>
+  </h1>
+
+  <% if @reviews.empty? %>
+    <p class="text-ink-fraco">Ninguém avaliou ainda.</p>
+  <% else %>
+    <ul class="space-y-3">
+      <% @reviews.each do |review| %>
+        <%= render "web/sellers/review", review: review %>
+      <% end %>
+    </ul>
+
+    <%= paginate @reviews %>
+  <% end %>
+</div>

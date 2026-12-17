@@ -1,0 +1,12 @@
+<%= turbo_frame_tag "seller-agora" do %>
+  <div class="rounded-lg p-3 <%= @location || @roaming ? "bg-verde/20" : "bg-fundo" %>">
+    <% if @location %>
+      <p class="font-medium text-ink">🟢 Vendendo agora na <%= @location.name %>, <%= @seller.city %></p>
+      <p class="text-sm text-ink-fraco">Chegou às <%= hora_br(@seller.arrived_at) %></p>
+    <% elsif @roaming %>
+      <p class="font-medium text-ink">🟢 Circulando pelo <%= @seller.city %> agora</p>
+    <% else %>
+      <p class="text-ink-fraco">Não está vendendo agora. Costuma vender em <%= @seller.city %>.</p>
+    <% end %>
+  </div>
+<% end %>
