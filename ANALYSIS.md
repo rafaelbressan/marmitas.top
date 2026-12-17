@@ -1,5 +1,7 @@
 # Análise técnica — marmitas.top
 
+> **Retrato de 2026-09-07.** Desde então vários achados foram resolvidos: o CI roda (`.github/workflows/` na raiz), `db:prepare` num banco novo cria `selling_locations` (BRES-138), a API v1 tem testes de integração (BRES-102) e o perfil público não vaza telefone nem pontos (BRES-136). Confira o código antes de tratar um item daqui como aberto.
+
 **Data:** 07/09/2026 · **Branch analisado:** `master` (44 commits) · **Issue:** BRES-96
 
 Este documento é o retrato do repositório hoje: o que existe, o que está quebrado,
