@@ -6,7 +6,7 @@ API Rails 8.1 em modo `--api`, PostgreSQL 16 com PostGIS.
 
 | O quê | Versão | Por quê |
 |---|---|---|
-| Ruby | 3.3.6 (`.ruby-version`) | roda a aplicação |
+| Ruby | 3.3.14 (`.ruby-version`) | roda a aplicação |
 | Docker + Docker Compose | qualquer versão atual | sobe o Postgres com PostGIS |
 | `psql` e `pg_dump` | **16** | o schema é versionado como `db/structure.sql` |
 

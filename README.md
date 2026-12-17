@@ -30,7 +30,7 @@ do repositório é `apps/mobile`.
 
 ## Subindo o `apps/rails`
 
-Precisa de Ruby 3.3.6, Docker e do cliente PostgreSQL **16** (`psql` e `pg_dump`
+Precisa de Ruby 3.3.14, Docker e do cliente PostgreSQL **16** (`psql` e `pg_dump`
 — o schema é versionado como `db/structure.sql`).
 
 ```bash
