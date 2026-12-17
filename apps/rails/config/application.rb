@@ -43,10 +43,24 @@ module Backend
     # locations. structure.sql is a plain pg_dump and keeps everything.
     config.active_record.schema_format = :sql
 
-    # Only loads a smaller set of middleware suitable for API only apps.
-    # Middleware like session, flash, cookies can be added back manually.
-    # Skip views, helpers and assets when generating a new resource.
-    config.api_only = true
+    # BRES-114: a partir da etapa 4 o Rails tambem renderiza o site publico
+    # (Hotwire + Tailwind). `api/v1` continua intocado — ele tem a propria
+    # base (`ApplicationController < ActionController::API`), que nao muda
+    # com esta flag. Desligar `api_only` so restaura o stack de middleware
+    # completo (cookies, sessao, flash) para quem precisa dele:
+    # `Web::BaseController`, usado pelas paginas publicas.
+    config.api_only = false
+
+    # Default continua `:en` (os testes de api/v1 esperam as mensagens do
+    # Rails em ingles). O site publico troca para `pt-BR` por request, em
+    # `Web::BaseController` — por isso precisa estar entre os locales
+    # disponiveis.
+    config.i18n.available_locales = [ :en, :"pt-BR" ]
+
+    # URL estavel para `og:image` (docs/SITE.md §7.9): o padrao do Active
+    # Storage (`rails_storage_redirect`) gera URL assinada com expiracao, e o
+    # WhatsApp e o Google guardam a `og:image` por dias — a previa do link
+    # quebra sozinha depois de um tempo. O proxy nao expira.
+    config.active_storage.resolve_model_to_route = :rails_storage_proxy
   end
 end
-Rails.application.config.api_only = true

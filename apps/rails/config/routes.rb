@@ -117,6 +117,22 @@ Rails.application.routes.draw do
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Root path for API info
-  get "/" => proc { [ 200, {}, [ "Marmitas.top API v1 - See /api/v1" ] ] }
+  # Site publico (BRES-114). Fora do namespace api/v1, que fica intocado.
+  # `module: "web"` resolve para Web::PagesController etc. sem prefixo na URL.
+  scope module: "web" do
+    root "pages#home"
+
+    get "vender", to: "pages#vender", as: :vender
+    get "app", to: "pages#app", as: :app
+    get "privacidade", to: "pages#privacidade", as: :privacidade
+    get "privacidade/o-que-aparece-de-voce", to: "pages#privacidade_marmiteiro", as: :privacidade_marmiteiro
+    get "termos", to: "pages#termos", as: :termos
+
+    get "m/:slug", to: "sellers#show", as: :seller
+    get "m/:slug/agora", to: "sellers#agora", as: :seller_agora
+    get "m/:slug/zap", to: "sellers#zap", as: :seller_zap
+    get "m/:slug/avaliacoes", to: "sellers#avaliacoes", as: :seller_avaliacoes
+
+    get "sitemap.xml", to: "sitemaps#show", as: :sitemap, defaults: { format: "xml" }
+  end
 end

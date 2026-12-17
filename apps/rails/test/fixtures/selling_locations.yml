@@ -73,3 +73,16 @@ largo_do_machado_paulo:
   longitude: -43.185600
   lonlat: "SRID=4326;POINT(-43.1856 -22.9338)"
   notes: Comecou essa semana.
+
+# Ponto da Rita, usado pela pagina publica (BRES-114) para o estado "vendendo
+# agora na Praca XV". De proposito a > 20 km do Largo do Machado: perto o
+# bastante colocaria a Rita dentro do raio de 5 km que o teste de `nearby` em
+# seller_profile_test.rb espera fechado em tres nomes.
+praca_xv_rita:
+  seller_profile: rita_prato_feito
+  name: Praca XV
+  address: Praca Quinze de Novembro, Recreio dos Bandeirantes
+  latitude: -23.017600
+  longitude: -43.467500
+  lonlat: "SRID=4326;POINT(-43.4675 -23.0176)"
+  notes: Em frente a estacao das barcas.

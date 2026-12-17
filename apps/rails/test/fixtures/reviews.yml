@@ -39,3 +39,81 @@ diego_sobre_jorge_em_moderacao:
   flagged: true
   flag_reason: rating_extremo_sem_detalhe
   moderation_status: under_review
+
+# As 5 avaliacoes publicadas da Rita (reviews_count/average_rating/distribuicao
+# em seller_profiles.yml acompanham estas cinco). `dish_name` entra escrito a
+# mao porque fixture nao passa pelo callback `snapshot_dish_name`.
+#
+# `created_at` explicito e fora dos 7 dias de proposito: sem isso o fixture
+# ganharia `created_at` = agora (padrao do Rails para timestamp ausente) e
+# contaria como avaliacao "recente" de carla/diego/ana/bia/tiao, quebrando a
+# contagem fixa que os testes de deteccao de spam em review_test.rb esperam.
+carla_sobre_rita:
+  user: carla
+  seller_profile: rita_prato_feito
+  weekly_menu: rita_semana_atual
+  rating: 5
+  comment: Prato feito simples e gostoso, preco justo.
+  dish_name: Prato feito caseiro
+  encounter_date: <%= 20.days.ago.to_date.to_fs(:db) %>
+  encounter_timestamp: <%= 20.days.ago.to_fs(:db) %>
+  created_at: <%= 20.days.ago.to_fs(:db) %>
+  updated_at: <%= 20.days.ago.to_fs(:db) %>
+  moderation_status: published
+  helpful_count: 0
+
+diego_sobre_rita:
+  user: diego
+  seller_profile: rita_prato_feito
+  weekly_menu: rita_semana_atual
+  rating: 5
+  comment: Melhor bife acebolado da regiao.
+  dish_name: Prato feito caseiro
+  encounter_date: <%= 18.days.ago.to_date.to_fs(:db) %>
+  encounter_timestamp: <%= 18.days.ago.to_fs(:db) %>
+  created_at: <%= 18.days.ago.to_fs(:db) %>
+  updated_at: <%= 18.days.ago.to_fs(:db) %>
+  moderation_status: published
+  helpful_count: 0
+
+ana_sobre_rita:
+  user: ana
+  seller_profile: rita_prato_feito
+  weekly_menu: rita_semana_atual
+  rating: 4
+  comment: Comida boa, porcao generosa.
+  dish_name: Prato feito caseiro
+  encounter_date: <%= 16.days.ago.to_date.to_fs(:db) %>
+  encounter_timestamp: <%= 16.days.ago.to_fs(:db) %>
+  created_at: <%= 16.days.ago.to_fs(:db) %>
+  updated_at: <%= 16.days.ago.to_fs(:db) %>
+  moderation_status: published
+  helpful_count: 0
+
+bia_sobre_rita:
+  user: bia
+  seller_profile: rita_prato_feito
+  weekly_menu: rita_semana_atual
+  rating: 4
+  comment: Chega um pouco tarde, mas vale a pena.
+  dish_name: Prato feito caseiro
+  encounter_date: <%= 14.days.ago.to_date.to_fs(:db) %>
+  encounter_timestamp: <%= 14.days.ago.to_fs(:db) %>
+  created_at: <%= 14.days.ago.to_fs(:db) %>
+  updated_at: <%= 14.days.ago.to_fs(:db) %>
+  moderation_status: published
+  helpful_count: 0
+
+tiao_sobre_rita:
+  user: tiao
+  seller_profile: rita_prato_feito
+  weekly_menu: rita_semana_atual
+  rating: 3
+  comment: Comida ok, nada excepcional.
+  dish_name: Prato feito caseiro
+  encounter_date: <%= 12.days.ago.to_date.to_fs(:db) %>
+  encounter_timestamp: <%= 12.days.ago.to_fs(:db) %>
+  created_at: <%= 12.days.ago.to_fs(:db) %>
+  updated_at: <%= 12.days.ago.to_fs(:db) %>
+  moderation_status: published
+  helpful_count: 0

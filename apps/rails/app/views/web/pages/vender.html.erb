@@ -1,0 +1,50 @@
+<% content_for :title, "Vende marmita? Anuncie de graça" %>
+
+<div class="max-w-xl mx-auto px-4 py-8 space-y-8">
+  <div class="space-y-3">
+    <h1 class="text-2xl font-bold text-ink">Você cozinha. A gente avisa a sua freguesia.</h1>
+    <p class="text-ink-fraco">
+      Quem gosta da sua comida recebe um aviso no celular quando você chega no
+      ponto. Você só toca em "Cheguei".
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <%= link_to "Baixar o app — de graça", app_path, class: "min-h-11 px-4 py-2 rounded-lg bg-brand-forte text-papel font-bold" %>
+      <% if @exemplo %>
+        <%= link_to "Ver uma página de verdade", seller_path(@exemplo), class: "min-h-11 px-4 py-2 rounded-lg border border-borda text-ink font-medium" %>
+      <% end %>
+    </div>
+  </div>
+
+  <section class="space-y-2">
+    <h2 class="font-bold text-ink">Como funciona</h2>
+    <ol class="list-decimal list-inside text-ink-fraco space-y-1">
+      <li>Você diz o que fez hoje e o preço.</li>
+      <li>Chegou no ponto? Um toque em "Cheguei".</li>
+      <li>Quem te segue recebe o aviso na hora.</li>
+    </ol>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class="font-bold text-ink">Quanto custa</h2>
+    <p class="text-ink-fraco">
+      Nada. Você não paga para aparecer, não paga por cliente e não tem
+      comissão em cima da sua marmita.
+    </p>
+  </section>
+
+  <% if @total_marmiteiros.positive? %>
+    <p class="text-ink-fraco text-sm">
+      Já são <%= pluralize(@total_marmiteiros, "marmiteiro", plural: "marmiteiros") %>
+      em <%= pluralize(@total_cidades, "cidade", plural: "cidades") %>.
+    </p>
+  <% end %>
+
+  <section class="space-y-2">
+    <h2 class="font-bold text-ink">O que aparece de você</h2>
+    <p class="text-ink-fraco">
+      Seu nome, sua comida, seu preço e a cidade onde você vende. A rua exata
+      onde você está agora não vai para a internet.
+    </p>
+    <%= link_to "Ver a lista inteira", privacidade_marmiteiro_path, class: "text-brand-forte font-medium" %>
+  </section>
+</div>

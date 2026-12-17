@@ -1,0 +1,31 @@
+<% content_for :title, "Marmita boa e barata perto de você" %>
+
+<div class="max-w-xl mx-auto px-4 py-8 space-y-8">
+  <h1 class="text-2xl font-bold text-ink">Marmita boa e barata perto de você</h1>
+
+  <section>
+    <h2 class="font-bold text-ink mb-3">Vendendo agora</h2>
+    <% if @vendendo_agora.empty? %>
+      <p class="text-ink-fraco">
+        Ninguém está anunciando agora. Se você vende marmita, o app é de graça:
+        <%= link_to "quero vender", vender_path, class: "text-brand-forte font-medium" %>.
+      </p>
+    <% else %>
+      <ul class="space-y-3">
+        <% @vendendo_agora.each do |seller| %>
+          <li class="border-b border-borda pb-3">
+            <%= link_to seller_path(seller), class: "block" do %>
+              <p class="font-medium text-ink"><%= seller.business_name %></p>
+              <p class="text-sm text-ink-fraco"><%= seller.city %></p>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+
+  <div class="bg-brand-suave rounded-lg p-4 flex items-center justify-between gap-4">
+    <p class="text-ink">Vende marmita? Anuncie de graça.</p>
+    <%= link_to "Saiba como", vender_path, class: "shrink-0 min-h-11 px-4 py-2 rounded-lg bg-brand-forte text-papel font-bold" %>
+  </div>
+</div>

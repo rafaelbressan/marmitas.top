@@ -33,3 +33,10 @@ ana_feijoada_vegana:
   available_quantity: 15
   remaining_quantity: 11
   display_order: 0
+
+rita_prato_feito:
+  weekly_menu: rita_semana_atual
+  dish: prato_feito_rita
+  available_quantity: 30
+  remaining_quantity: 18
+  display_order: 0

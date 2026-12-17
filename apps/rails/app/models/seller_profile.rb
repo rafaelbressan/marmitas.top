@@ -34,7 +34,10 @@ class SellerProfile < ApplicationRecord
   # Validations
   validates :business_name, presence: true
   validates :user_id, uniqueness: true
+  validates :slug, presence: true, uniqueness: true
   validate :leaving_at_within_max_duration, if: -> { leaving_at.present? && arrived_at.present? }
+
+  before_validation :assign_slug, on: :create
 
   # Tudo o que o marmiteiro e dono e cai junto no `discard` — e volta junto no
   # `undiscard`. `weekly_menu_dishes` fica de fora de proposito: e o registro de
@@ -48,6 +51,10 @@ class SellerProfile < ApplicationRecord
   # Scopes
   scope :verified, -> { where(verified: true) }
   scope :active, -> { where(currently_active: true) }
+
+  # Pagina publica (docs/SITE.md §3.5, §8). Quem desligou sai da descoberta,
+  # do sitemap e a propria URL responde 404.
+  scope :with_public_page, -> { where(public_page: true) }
 
   # O anuncio so vale ate `leaving_at`. O job recorrente desliga o que venceu,
   # mas as consultas de leitura nao dependem dele: um job atrasado ou parado nao
@@ -94,6 +101,12 @@ class SellerProfile < ApplicationRecord
   after_commit :update_stats, on: [ :create, :update ]
 
   # Methods
+
+  # A URL publica (`/m/:slug`) usa o slug, nunca o id.
+  def to_param
+    slug
+  end
+
   def current_menu
     weekly_menus.available_now.first
   end
@@ -325,6 +338,25 @@ class SellerProfile < ApplicationRecord
       rating_4_count: 0,
       rating_5_count: 0
     )
+  end
+
+  # Gerado de `business_name`, uma vez, na criacao. Trocar o nome depois nao
+  # muda a URL (docs/SITE.md §7.1 pede redirecionamento quando o nome muda —
+  # fica para quando a troca de nome existir no produto).
+  def assign_slug
+    return if slug.present?
+
+    base = business_name.to_s.parameterize
+    base = "marmiteiro" if base.blank?
+
+    candidate = base
+    suffix = 1
+    while SellerProfile.exists?(slug: candidate)
+      suffix += 1
+      candidate = "#{base}-#{suffix}"
+    end
+
+    self.slug = candidate
   end
 
   def leaving_at_within_max_duration

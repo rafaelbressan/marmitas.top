@@ -73,3 +73,19 @@ paulo:
   name: Paulo Diniz
   email: paulo.diniz@marmitas.top
   phone: "21988110007"
+
+# Tem 5 avaliacoes publicadas: e a fixture que prova que a pagina publica
+# (BRES-114) mostra nota quando `display_rating?` e verdadeiro.
+rita:
+  <<: *DEFAULTS
+  name: Rita Campos
+  email: rita.campos@marmitas.top
+  phone: "21988110008"
+
+# Desligou a propria pagina publica. E a fixture de `public_page: false`
+# (BRES-114).
+livia:
+  <<: *DEFAULTS
+  name: Livia Khoury
+  email: livia.khoury@marmitas.top
+  phone: "21988110009"
