@@ -3,7 +3,7 @@ class Review < ApplicationRecord
 
   # Associations
   belongs_to :user
-  belongs_to :seller_profile, counter_cache: :reviews_count
+  belongs_to :seller_profile
   belongs_to :weekly_menu, optional: true
   belongs_to :moderated_by, class_name: "User", optional: true
 
@@ -27,9 +27,10 @@ class Review < ApplicationRecord
 
   # Scopes
   # `kept` dentro de `published`: uma avaliacao descartada sai da lista publica e
-  # para de pesar na nota. O `reviews_count` do perfil continua com duas fontes
-  # de verdade que se contradizem (o `counter_cache` acima conta tudo, inclusive
-  # o que foi descartado) — conserto em BRES-104, nao aqui.
+  # para de pesar na nota. `reviews_count` em `seller_profiles` tem uma unica
+  # fonte de verdade: `SellerProfile#recalculate_ratings!` (BRES-104). O
+  # `counter_cache` saiu daqui porque contava tudo, inclusive o que nao e
+  # publicado.
   scope :published, -> { kept.where(moderation_status: "published") }
   scope :flagged_reviews, -> { where(flagged: true) }
   scope :under_review, -> { where(moderation_status: "under_review") }
