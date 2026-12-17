@@ -3,7 +3,11 @@ require "test_helper"
 # BRES-136: `GET /api/v1/sellers/:id` respondia sem token e vazava telefone,
 # whatsapp e a lista inteira de pontos salvos com coordenada exata — inclusive
 # os pontos onde o marmiteiro nao esta agora.
+#
+# index, show e nearby respondem sem token (SellerProfilePolicy).
 class Api::V1::SellersTest < ActionDispatch::IntegrationTest
+  CATETE = { latitude: -22.929500, longitude: -43.177400, radius: 5 }.freeze
+
   test "sem token, o perfil nao entrega telefone nem whatsapp" do
     get "/api/v1/sellers/#{seller_profiles(:marli_marmitas).id}"
 
@@ -96,5 +100,54 @@ class Api::V1::SellersTest < ActionDispatch::IntegrationTest
     assert_equal "circulando", neide.current_location.kind
     assert_not_nil seller["current_location"]
     assert_empty seller["selling_locations"]
+  end
+
+  test "index sem token lista os marmiteiros verificados" do
+    get "/api/v1/sellers"
+
+    assert_response :ok
+    nomes = json_response["sellers"].map { |s| s["business_name"] }
+
+    assert_includes nomes, seller_profiles(:marli_marmitas).business_name
+    assert_includes nomes, seller_profiles(:ana_verdinha).business_name
+  end
+
+  test "show devolve a ficha do marmiteiro verificado" do
+    marli = seller_profiles(:marli_marmitas)
+
+    get "/api/v1/sellers/#{marli.id}"
+
+    assert_response :ok
+    seller = json_response["seller"]
+
+    assert_equal marli.id, seller["id"]
+    assert_equal marli.business_name, seller["business_name"]
+    assert_equal marli.city, seller["city"]
+    assert_equal marli.average_rating.to_f, seller["average_rating"]
+  end
+
+  test "show de id inexistente e 404" do
+    get "/api/v1/sellers/0"
+
+    assert_response :not_found
+    assert_equal "Seller not found", json_response["error"]
+  end
+
+  test "nearby com lat/lng encontra quem esta perto e anunciando" do
+    get "/api/v1/sellers/nearby", params: CATETE
+
+    assert_response :ok
+    nomes = json_response["sellers"].map { |s| s["business_name"] }
+
+    assert_includes nomes, seller_profiles(:marli_marmitas).business_name
+    assert_equal CATETE[:latitude], json_response.dig("search_params", "latitude")
+    assert_equal CATETE[:longitude], json_response.dig("search_params", "longitude")
+  end
+
+  test "nearby sem lat/lng e 400" do
+    get "/api/v1/sellers/nearby"
+
+    assert_response :bad_request
+    assert_equal "Latitude and longitude required", json_response["error"]
   end
 end
