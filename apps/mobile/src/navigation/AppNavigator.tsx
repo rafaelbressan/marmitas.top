@@ -35,7 +35,7 @@ function HomeStackNavigator() {
         options={{
           headerTitle: 'Detalhes do Vendedor',
           headerStyle: { backgroundColor: COLORS.card },
-          headerTintColor: COLORS.primary,
+          headerTintColor: COLORS.primaryStrong,
         }}
       />
     </HomeStack.Navigator>
@@ -47,7 +47,7 @@ function MainTabNavigator() {
   return (
     <MainTab.Navigator
       screenOptions={{
-        tabBarActiveTintColor: COLORS.primary,
+        tabBarActiveTintColor: COLORS.primaryStrong,
         tabBarInactiveTintColor: COLORS.textLight,
         tabBarStyle: {
           backgroundColor: COLORS.card,

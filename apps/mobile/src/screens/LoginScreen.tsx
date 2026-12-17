@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: FONT_SIZES.xxl,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.primaryStrong,
     textAlign: 'center',
     marginBottom: SPACING.sm,
   },
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   buttonText: {
-    color: COLORS.card,
+    color: COLORS.text,
     fontSize: FONT_SIZES.lg,
     fontWeight: 'bold',
   },
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     color: COLORS.textLight,
   },
   linkTextBold: {
-    color: COLORS.primary,
+    color: COLORS.primaryStrong,
     fontWeight: 'bold',
   },
 });

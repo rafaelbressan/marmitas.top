@@ -20,11 +20,13 @@ export const MAP_CONFIG = {
 
 // Colors
 export const COLORS = {
-  primary: '#FF6B35',
+  primary: '#FF6B35', // fundo, nunca texto pequeno (2,83:1 contra branco — reprova WCAG AA)
+  primaryStrong: '#C2410C', // texto, link ou fundo com texto branco (5,05:1 contra branco)
   secondary: '#004E89',
   success: '#06D6A0',
   warning: '#FFD23F',
-  danger: '#EF476F',
+  danger: '#EF476F', // fundo/borda, nunca texto (3,62:1 contra branco — reprova WCAG AA)
+  dangerStrong: '#B3243F', // texto de erro ou fundo com texto branco
   background: '#F7F7F7',
   card: '#FFFFFF',
   text: '#2E2E2E',

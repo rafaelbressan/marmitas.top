@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   buttonText: {
-    color: COLORS.card,
+    color: COLORS.text,
     fontSize: 16,
     fontWeight: 'bold',
   },
