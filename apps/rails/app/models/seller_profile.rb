@@ -202,13 +202,14 @@ class SellerProfile < ApplicationRecord
   # Old reviews (90+ days) weighted 10%
   def recalculate_ratings!
     published_reviews = reviews.published
+    published_count = published_reviews.count
+
+    return set_no_rating(published_count) if published_count < 5
 
     # Get reviews grouped by age
     recent_reviews = published_reviews.recent.to_a
     medium_reviews = published_reviews.medium.to_a
     old_reviews = published_reviews.old.to_a
-
-    return set_no_rating if published_reviews.count < 5
 
     # Calculate weighted average
     recent_sum = recent_reviews.sum(&:rating).to_f
@@ -236,7 +237,7 @@ class SellerProfile < ApplicationRecord
 
     update_columns(
       average_rating: new_average,
-      reviews_count: published_reviews.count,
+      reviews_count: published_count,
       rating_1_count: distribution[1] || 0,
       rating_2_count: distribution[2] || 0,
       rating_3_count: distribution[3] || 0,
@@ -316,9 +317,10 @@ class SellerProfile < ApplicationRecord
     OWNED_ASSOCIATIONS.each { |name| yield public_send(name) }
   end
 
-  def set_no_rating
+  def set_no_rating(published_count)
     update_columns(
       average_rating: 0.0,
+      reviews_count: published_count,
       rating_1_count: 0,
       rating_2_count: 0,
       rating_3_count: 0,
