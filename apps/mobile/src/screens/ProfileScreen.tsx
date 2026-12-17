@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   avatarText: {
     fontSize: FONT_SIZES.xxl,
     fontWeight: 'bold',
-    color: COLORS.card,
+    color: COLORS.text,
   },
   name: {
     fontSize: FONT_SIZES.xl,
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     color: COLORS.textLight,
   },
   logoutButton: {
-    backgroundColor: COLORS.danger,
+    backgroundColor: COLORS.dangerStrong,
     padding: SPACING.md,
     borderRadius: 8,
     alignItems: 'center',

@@ -347,7 +347,7 @@ const styles = StyleSheet.create({
   dishPrice: {
     fontSize: FONT_SIZES.sm,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: COLORS.primaryStrong,
   },
   moreText: {
     fontSize: FONT_SIZES.sm,

@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   dishPrice: {
     fontSize: FONT_SIZES.md,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.primaryStrong,
   },
   removeButton: {
     padding: SPACING.sm,
